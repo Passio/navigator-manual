@@ -89,11 +89,34 @@ When a bug is reported, our team acts immediately. We first work to replicate th
 
 **In Evaluation:** These are features under consideration that haven’t undergone technical analysis or scheduling. We collect and organize feedback from clients and internal teams, and review these requests regularly. As new information becomes available, we adjust their status accordingly. We also keep a record of which clients have requested these features to provide updates as the status evolves.
 
-#### Force SSO
-If an account has **Force SSO login** turned on, users who can access that account must sign in through SSO (like Google/Microsoft SSO) instead of a password.
+#### Single sign-on (SSO)
+Users can sign in to Passio with their agency's Google or Microsoft account instead of a Passio password. The agency's own identity system checks who they are, and Passio trusts that answer.
 
-- Regular users: password login is blocked with “single sign-on required.”
-- Admin users: excluded from this rule (they can still log in with password).
+**How a sign-in works**
+1. On the Passio login page, the user clicks **Login with Google** or **Login with Microsoft**.
+2. Passio sends them to Google's or Microsoft's sign-in page. Passio is not involved in this step.
+3. Google or Microsoft asks for the password, two-factor code and any other checks the agency has set up (for example, device or location rules). Passio never sees the password or the two-factor code.
+4. Once the user passes, Google or Microsoft sends them back to Passio with one piece of information: the email address they signed in with.
+5. Passio looks for an active Passio user whose username or email matches that address. If it finds one, the user is signed in with that user's access. If not, they land back on the login page and are not signed in.
+
+**What this gives the agency**
+- **One place to manage passwords and two-factor.** Password rules, resets and two-factor are all handled by the agency's Google or Microsoft setup, the same as for their other work apps.
+- **Fast shutoff.** When the agency disables someone's Google or Microsoft account, that person can't start a new Passio sign-in. Nothing needs to change in Passio.
+
+**Limits to know about**
+- **Already signed-in sessions stay open.** Disabling someone at Google or Microsoft stops them from signing in to Passio again. If they're already signed in on a device, that session keeps working until they log out.
+- **Matching is by email only.** The Passio user's username or email must be exactly the address they use with Google or Microsoft. If the address changes at the agency, update it in Passio too.
+- **SSO doesn't block passwords on its own.** A user who also has a Passio password can still sign in with it. To require SSO, turn on **Force SSO login** (below).
+
+#### Force SSO
+If an account has **Force SSO login** turned on, every user with access to that account must sign in with Google or Microsoft. They can't sign in with a password.
+
+- **Who it covers:** any user with an access grant to the account. If a user has access to several accounts and any one of them has Force SSO login on, their password sign-in is blocked everywhere.
+- **Who it doesn't cover:** Passio staff (admin users). Agency administrators are covered like everyone else.
+- **How users sign in:** on the login page, use **Login with Google** or **Login with Microsoft**. The Google or Microsoft email must match the user's Passio username or email.
+- **What users see if they try a password:** the login page shows "login failed". It doesn't say SSO is required, so tell users ahead of time that they need the Google or Microsoft button.
+- **What users see if the email doesn't match:** they land back on the login page with no message. Fix this by setting the user's Passio username or email to the address they use for Google or Microsoft.
+- **Password resets:** a reset doesn't help, because Force SSO login blocks the new password too. Consider also turning on **Disable Password Reset** (below).
 
 #### Disable Password Reset
 If an account has **Disable Password Reset** turned on, users with direct access to that account cannot use the normal “forgot/reset password” flow.
