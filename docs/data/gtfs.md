@@ -121,7 +121,7 @@ Past sessions are not permanent. They are cleared whenever the validator is rest
 
 ### If the validator gets stuck
 
-The validator is stuck when the home page loads but clicking **Start** never gets past loading the GTFS feed. This happens when a static GTFS download fails partway through. The validator stops releasing its database connections, and every new session fails until it restarts.
+The validator is stuck when the home page loads but clicking **Start** never gets past loading the GTFS feed.
 
 The validator checks itself every minute and restarts on its own after three failed checks in a row, so wait five minutes and try again. If it is still stuck, restart it by hand. Open AWS CloudShell in **us-east-1** and run:
 
@@ -131,6 +131,8 @@ aws ecs wait services-stable --cluster gtfs-validation --services gtfs-service
 ```
 
 The second command returns when the new copy is serving, usually within three minutes. Restarting clears every running session and all Past Sessions, so check with anyone running a validation first.
+
+If it gets stuck again soon after a restart, tell development. The service runs a Passio build of the validator from the `gtfs-realtime-validator` ECR repository, because the image MobilityData publishes leaks database connections and hangs within hours. Do not switch the service back to `ghcr.io/mobilitydata/gtfs-realtime-validator:latest`.
 
 ### Tips
 
