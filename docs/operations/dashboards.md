@@ -31,6 +31,15 @@ To find out more on how to create the BI reports, type in "dashboard" into the K
 
 **Refresh report after changes are made. Refresh the report itself to see data changes and refresh the browser to see formatting changes.**
 
+## Deleting Dashboard Reports
+
+1. Click on the 3 dots in the upper right-hand corner of the report  
+2. Click 'Edit'  
+3. Click the red trash can button in the lower left-hand corner  
+4. Click 'Yes' to confirm  
+
+**Deleting a report cannot be undone. To hide a report without losing it, click the blue folder button next to the trash can to archive it instead. Archived reports can be found with 'Show archived'.**
+
 ## Settings
 
 **SEMESTER NAME**  
