@@ -22,7 +22,11 @@ Off by default, enabled per account with the ‘Enable GTFS-Flex export’ setti
 
 Exported: locations.geojson with one ‘area_{geofenceId}’ feature per service area geofence, and the location_id, start_pickup_drop_off_window and end_pickup_drop_off_window fields in stop_times.txt.
 
-A flex trip keeps its own trip_id, so its stop_times rows join to the trip ids GTFS-RT uses, but on-demand trips are not published in GTFS-RT, see below. A single service area gets two stop_times rows on the same location, pickup on the first and drop off on the second, the GTFS-Flex ‘on-demand service within a single zone’ pattern. Several service areas get one stop_times row per service area, sorted by geofence id, with pickup and drop off on every row, the ‘on-demand services across multiple zones’ pattern.
+A flex trip keeps its own trip_id, so its stop_times rows join to the trip ids GTFS-RT uses. GTFS-RT publishes a trip that serves fixed stops (see below), and a deviated fixed route does. With this export on, its stop_times rows are service areas, not the fixed stops its trip updates reference, so the two feeds disagree until deviated fixed routes are exported as fixed stops with deviation zones between them (#4899). On a route with the ‘On-demand’ route setting, its stop_times rows list every service area of the route group as a pickup row (no drop off), then every service area again as a drop off row (no pickup), sorted by geofence id. A consumer can travel from any row to any later row, so a rider can book between any two service areas in both directions and within one service area. A single service area gives the two rows of the GTFS-Flex ‘on-demand service within a single zone’ pattern on every route.
+
+GTFS-Flex forbids overlapping zones with the same pickup or drop off type in one trip, so on an ‘On-demand’ route the overlapping service areas of a route group are merged into one ‘area_{geofenceId}_{geofenceId}’ location, named ‘{name} / {name}’.
+
+Other routes with several service areas, e.g. a deviated fixed route, keep one stop_times row per service area, sorted by geofence id, with pickup and drop off on every row.
 
 Not exported yet: booking_rules.txt (#7052) and continuous_pickup / continuous_drop_off (#7051). The service Booking Rules fields are stored but do not reach the feed.
 
@@ -30,9 +34,18 @@ Only route group services with a service area geofence produce flex stop times. 
 
 
 ### GTFS-RT and on-demand services
-Vehicle positions and trip updates leave out on-demand trips. On an on-demand trip every stop is a rider's pickup or drop off, and a public feed, archived by third parties, would show where riders live or travel. A GTFS-RT stop time update also has no way to reference a locations.geojson zone.
+Vehicle positions and trip updates only include trips that serve fixed stops. If a trip serves fixed stops, someone may be waiting at one and needs to see the bus. On-demand trips are left out: every stop on one is a rider's pickup or drop off, and a public feed, archived by third parties, would show where riders live or travel (#7681, #7890).
 
-A route is on-demand when ‘On-demand’ is checked on the route, or when it is on a GTFS route group with a service that has a service area. That is the GTFS-Flex export rule, but it applies whether or not ‘Enable GTFS-Flex export’ is on, and a service area geofence that is deleted or has an invalid shape still counts, the vehicle stays hidden. Deviated fixed routes are published as before. Service alerts are not affected.
+A trip is published when:
+
+1. its route has at least 2 fixed stops, meaning active route stops with ‘GTFS’ on, on stops that stops.txt lists (not archived, announcement only, LED only or yard), and
+2. if ‘On-demand’ is checked on the route, the trip also has a timed schedule, the stop_sequence stop_times.txt uses.
+
+The second check is there because Passio Connect and paratransit routes carry a list of stops riders book from, but their trips have no timepoints. An untimed fixed loop (‘On-demand’ not checked) is still published.
+
+A left out trip gets no vehicle position and no stop time updates. The bus on it still counts, so a bus on a one stop deadhead gets trip updates for the published trips next in its block.
+
+Service areas are not checked. A deviated fixed route needs a service with a service area on its route group to dispatch deviations, and its buses stay in the feed. ‘Enable GTFS-Flex export’ has no effect here, but see the GTFS-Flex section for deviated fixed routes. Service alerts are not filtered.
 
 ## GTFS Realtime Validator
 

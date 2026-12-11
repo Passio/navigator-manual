@@ -51,13 +51,17 @@ When the report is generated, the backend builds a BigQuery query that:
 8. Groups data so each row summarizes one stop event per vehicle
 
 #### Passenger Type Handling
-Only NTD passenger types are included. The system filters log entries to include:
+The main stop counts and passenger load include every passenger type. They are not filtered by passenger type or by the **Report** checkbox on Passenger types, so autoOn, autoOff and fare records are counted here. This is different from the NTD Report, which only uses Report types.
+
+When counts from the adjacent trip are added at a trip's first or last stop, only these passenger types are used:
 - 201  
 - 202  
 - 203  
 - APS10  
 - APS11  
 - APS12  
+
+This list is fixed and does not use the Report checkbox.
 
 #### First and Last Stop Handling
 For the first stop of a trip the system looks at the previous trip by the same vehicle at the same stop to populate “Passengers From Previous Trip.”  

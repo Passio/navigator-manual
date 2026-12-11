@@ -37,7 +37,17 @@ https://www.transit.dot.gov/ntd
 
 **DPL**: Dynamic Pax Load. This should always be checked. This setting calculates the bus passenger load from `log.onOff` and `log.count` instead of `location.paxLoad`. The static paxLoad doesn't take into consideration amended log records and has other issues that are resolved by looking at the individual on/off records.
 
+DPL rebuilds the onboard load for each vehicle, trip and day from the on/off records of the passenger types marked **Report** (see [Which passenger types count](#which-passenger-types-count)). It never reads the running count shown on the tablet. If the tablet count resets, for example when a driver logs off or the vehicle goes out of service, the DPL load is not reset. Riders who boarded earlier on the same trip stay in the load until they are counted off. The load is never allowed to go below 0 or above 120% of the vehicle's total capacity.
+
+When DPL is unchecked, PMT uses the `paxLoad` stored on each location record, which comes from the device's running count. In that case a tablet count reset does lower PMT.
+
 **DPL Rules**: These should only be adjusted by an admin and after consulting with the dev team. These enforce route and date-specific carry-over rules regarding how many people can carry over from one trip to the next trip on the same vehicle. This advanced smoothing technique is enabled in situations where APCs were not performing correctly.
+
+How carry-over works:
+- Carry-over only happens when the same vehicle moves from one trip to a different trip on the same day. The next trip starts with the previous trip's ending load. Carry-over only goes forward one trip.
+- With **no DPL rules**, the full ending load carries over, up to the vehicle's total capacity.
+- A DPL rule lowers that limit to a percentage of total capacity (`Carry over`) for a start date, time window, route group and/or direction. When several rules match, the one with the latest start date wins.
+- Rules have no effect within a single trip, and they do not change boardings (UPT). They only change the load used for PMT.
 
 **Closed months** These should only be adjusted by an admin and after consulting with dev team. This locks the data for a specific month.
 
@@ -45,6 +55,29 @@ https://www.transit.dot.gov/ntd
 
 **Skip Tracker Location Records**: This should usually be enabled. There is a setting on the MDT (Background services and tracking >> Track me) that will record location data when the app is backgrounded. This location data will use the previously known assignment of the vehicle (as currently captured in the `bus` table). The location data will have `{'tracker' : 1}` appended to the `more` field of the location record. Since we don't want non-Fixed Route work logged in NTD, enabling this flag will filter out records that include `{'tracker' : 1}` from being calculated for NTD data.
 
+**Skip OOS counts** (account setting, not in this dialog): When enabled, on/off counts recorded while the vehicle is out of service are left out of boardings (UPT) and out of the DPL load. PMT only includes in-service miles whether or not this is enabled.
+
+
+## Which passenger types count
+
+Only passenger types with the **Report** checkbox checked (Configuration >> Passenger types) are used in this report. This applies to both boardings (UPT) and the DPL load used for PMT. Unchecked types are ignored, even if they have records in the Ridership Report.
+
+- **autoOn and autoOff** should always stay unchecked. These are corrections the MDT makes to its own running count. autoOn records a boarding when someone gets off while the MDT count is 0, so it often stands in for a rider who was already counted on earlier. On agencies where the APC sends counts directly (APS direct), the MDT count does not follow the APC and autoOn can be very high. Checking Report on autoOn would count those riders twice.
+- **NTD auto PMT**: Only applies to types that also have Report checked. These types count toward UPT. For PMT, the report first measures PMT from the DPL load, which includes the on/off records of every Report type, auto PMT types included. It then scales that PMT up by total boardings divided by the boardings of the Report types without auto PMT.
+- **Boarding-only types** (fare types and other counts with no matching alighting) inflate PMT if Report is checked. Their riders are added to the DPL load but never counted off, so they stay in the load until the trip ends. With NTD auto PMT also checked, PMT is scaled up on top of that. For most agencies, leave Report checked only on the APC types.
+- Records from setup vehicles and training drivers are excluded from boardings.
+
+The Boardings & NTD Certification report does not use the Report checkbox. Its stop counts and passenger load include every passenger type, including autoOn, autoOff and fare types, so its boardings can be higher than the NTD Report's.
+
+## Driver changes and returning to the yard with riders aboard
+
+Riders still on board when a driver logs off are not lost or counted twice:
+- **UPT**: Each rider was counted once when they boarded. When they get off after the driver change, that is an alighting, not a boarding. Any autoOn the tablet creates is ignored as long as autoOn is not marked Report.
+- **PMT (with DPL)**: The load comes from the on/off records, not the tablet count, so it carries through the driver change.
+
+Recommended workflow:
+- **Driver relief**: Keep the vehicle in service on the same route and trip while the new driver logs in. Do not put it out of service for the swap. The tablet may show 0 riders, but the report still has the correct load.
+- **Returning to the yard**: Have all riders off before the vehicle is put out of service. With Skip OOS counts enabled, alightings recorded while out of service are dropped. So if the vehicle goes out of service with riders aboard and returns to service later the same day, those riders carry over into the first trip after it returns and that trip's PMT runs high. UPT does not change. If this happens often on specific routes, ask the dev team about a DPL rule with a lower carry-over for those routes. Setting carry-over too low undercounts riders who really do stay on between trips.
 
 ## Reading the data
 
