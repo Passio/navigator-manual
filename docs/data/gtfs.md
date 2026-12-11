@@ -70,7 +70,7 @@ Replace `{agency}` with the agency's Passio username.
 | Vehicle Positions | `https://passio3.com/{agency}/passioTransit/gtfs/realtime/vehiclePositions` |
 | Service Alerts | `https://passio3.com/{agency}/passioTransit/gtfs/realtime/serviceAlerts` |
 
-If the agency's consumers use an imported GTFS rather than the Passio static link (see **Use imported GTFS IDs in GTFS RT** on the GTFS page), use that imported GTFS zip URL in Step 1 instead. Validating against the wrong static feed will report a large number of false trip and stop ID errors.
+If the agency's consumers use an imported GTFS rather than the Passio static link (see **Use imported GTFS IDs in GTFS RT** on the [GTFS](#use-imported-gtfs-ids-in-gtfs-rt) page), use that imported GTFS zip URL in Step 1 instead. Validating against the wrong static feed will report a large number of false trip and stop ID errors.
 
 ### Running a validation
 
@@ -109,7 +109,7 @@ Click **Show in log** on a row to see each occurrence, including the trip, stop,
 
 #### Looking up a trip ID
 
-Results often name a `trip_id`. To see which route, trip group, and stop that ID belongs to in Navigator, use the ID converter described on the Public APIs page:
+Results often name a `trip_id`. To see which route, trip group, and stop that ID belongs to in Navigator, use the ID converter described on the [Public APIs](../data/public-apis.md#id-converters) page:
 
 `https://passio3.com/{agency}/report/routeByTripId/{tripId}/routeByTripId.json`
 

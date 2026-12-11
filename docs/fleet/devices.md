@@ -26,7 +26,9 @@ Other action buttons allow a user to:
  - Show archived button to see archived device
  - Search bar to filter what is seen
 
-**On the device listing, the lightning bolt allows a user to perform specific actions to certain devices.**
+## Device actions
+
+On the device listing, the lightning bolt allows a user to perform specific actions on certain devices.
 ### **The lightning bolt** for the **Calamp** has the following actions:
  - PULS data - this syncs Passio navigator with the Calamp cloud server
  - SMS commands - this allows sending SMS commands to perform actions on the devices, for example, rebooting the device or getting it's ignition status

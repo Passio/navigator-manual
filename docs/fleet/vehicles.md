@@ -3,7 +3,7 @@
 ### How they are used in Pasio
 > _The ability for you to read or write different pages and action buttons is based on the solutions purchased and the user level permission assigned._
 
-**Most of the software modules provided by Passio require the understanding of buses and vehicles of the Agency. We "make every passenger count" after all. Therefore, it is essential to have the correct vehicles listed with the correct information in order to properly use each of the software modules. **
+Most of the software modules provided by Passio require an understanding of the Agency's buses and vehicles. We "make every passenger count" after all. It is essential to have the correct vehicles listed with the correct information in order to properly use each of the software modules.
 
 Typically, all buses are created by Passio support. If no buses are shown, clicking on the top left action button, "+ New Vehicle", will open up a modal to enter in all vehicle data. 
 
@@ -15,7 +15,8 @@ Once vehicles are shown, you can click on the vehicle number to see the Read-onl
  - Total capacity
  - Doors
  - ADA accessible status
-**While seated capacity is fixed based on the number of seats, Total capacity could be variable. Total capacity is used to determine % full on Live Map, related Reports, and Passio GO. **
+
+While seated capacity is fixed based on the number of seats, total capacity can vary. Total capacity is used to determine % full on Live Map, related reports, and Passio GO.
 
 **Other fields are optional**, but provide a great place for the Agency to maintain their Asset information. Tool tips, shown by hovering above the field text, should describe the purpose of each field. The main fields listed above are used in most of the software modules, including Live Map, Dispatch & Messaging, SysOps, Driver Mgmt, Fleet Logistics, Inspector, Passio GO, and several others. 
 

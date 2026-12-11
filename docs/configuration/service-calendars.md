@@ -1,6 +1,8 @@
 # Service Calendars
 
-**Calendars, referred to as Service Calendars are used to define the days that the routes are running**
+## Service Calendars
+
+Service Calendars define the days that the routes are running.
 
 Calendars are used to show the available daily service on the MDT, on Passio GO, and in GTFS feeds. It also is critical in proper NTD Reporting. 
 

@@ -7,7 +7,7 @@
   > _The ability for you to read or write different pages and action buttons is based on the solutions purchased and the user level permission assigned_
 
 
-**In a Trip based system, Segment Trips are grouped together to form Routes, giving more granular control over how the Agency runs their vehicles**
+In a trip-based system, Segment Trips are grouped together to form Routes, giving more granular control over how the Agency runs its vehicles.
 
 Often multiple segments will define a Route. Segments also house segment groups, which are groupings of trips that reflect the activities of a single vehicle. For example, if there are multiple vehicles running on the same route, at the same day and time, then there would be one segment group for each bus. Additional segment groups would be added when the Service days are different, for example in the case when Saturday service is different from Weekday service. 
 
